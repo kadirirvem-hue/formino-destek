@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kilim — Düello</title>
+<link rel="stylesheet" href="ortak.css">
+</head>
+<body>
+<h1>Düello</h1>
+<p class="slogan">Sana birebir aynı tahta gönderildi.</p>
+
+<div class="kart" id="durum">
+  <strong>Kilim açılıyor…</strong><br>
+  <span class="kucuk">Uygulama açılmazsa aşağıdaki düğmeyi kullan.</span>
+</div>
+
+<div class="kart">
+  <a id="ac" href="#">Kilim'de aç</a><br>
+  <span class="kucuk">Kilim kurulu değilse App Store'dan indirebilirsin.</span>
+</div>
+
+<p class="kucuk"><a href="index.html">Kilim nedir?</a></p>
+
+<script>
+// Köprü sayfası: ham "kilim://" linki mesajlaşma uygulamalarında tıklanabilir görünmüyor
+// ve uygulama kurulu değilse hiçbir şey yapmıyor. Bu sayfa önce uygulamayı açmayı deniyor,
+// açılmazsa kullanıcıyı boşlukta bırakmadan mağazaya yönlendiriyor.
+(function () {
+  var veri = (location.hash || location.search || "").replace(/^[#?]/, "");
+  var hedef = "kilim://duello?" + veri;
+  var ac = document.getElementById("ac");
+  var durum = document.getElementById("durum");
+
+  if (!veri) {
+    durum.innerHTML = "<strong>Bağlantı eksik görünüyor.</strong><br>" +
+      "<span class='kucuk'>Linki gönderen kişiden tekrar istemen gerekebilir.</span>";
+    return;
+  }
+
+  ac.href = hedef;
+
+  var ayrildi = false;
+  document.addEventListener("visibilitychange", function () {
+    if (document.hidden) ayrildi = true;
+  });
+
+  // Uygulama açılmayı denedikten sonra hâlâ buradaysak kurulu değil demektir.
+  setTimeout(function () { location.href = hedef; }, 100);
+  setTimeout(function () {
+    if (ayrildi) return;
+    durum.innerHTML = "<strong>Kilim kurulu değil gibi görünüyor.</strong><br>" +
+      "<span class='kucuk'>Uygulamayı indirdikten sonra bu linke tekrar dokun; " +
+      "düello seni bekliyor olacak.</span>";
+  }, 1600);
+})();
+</script>
+</body>
+</html>
