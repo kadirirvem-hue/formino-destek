@@ -28,10 +28,10 @@
 
 <div class="kart">
   <a id="ac" href="#">Forma Blok'ta aç</a><br>
-  <span class="kucuk">Forma Blok kurulu değilse App Store'dan indirebilirsin.</span>
+  <span class="kucuk" id="kurulum">Forma Blok kurulu değilse App Store'dan indirebilirsin.</span>
 </div>
 
-<p class="kucuk"><a href="index.html">Forma Blok nedir?</a></p>
+<p class="kucuk"><a id="nedir" href="index.html">Forma Blok nedir?</a></p>
 
 <script>
 // Köprü sayfası: ham "formablok://" linki mesajlaşma uygulamalarında tıklanabilir görünmüyor
@@ -42,10 +42,27 @@
   var hedef = "formablok://duello?" + veri;
   var ac = document.getElementById("ac");
   var durum = document.getElementById("durum");
+  var en = !/^tr/i.test(navigator.language || "");
+  function m(tr, ing) { return en ? ing : tr; }
+  if (en) {
+    document.documentElement.lang = "en";
+    document.title = "Forma Blok — Duel";
+    document.querySelector("h1").textContent = "Duel";
+    document.querySelector(".slogan").textContent = "You got the exact same board.";
+    durum.innerHTML = "<strong>Opening Forma Blok…</strong><br>" +
+      "<span class='kucuk'>If the app does not open, use the button below.</span>";
+    ac.textContent = "Open in Forma Blok";
+    document.getElementById("kurulum").textContent = "No Forma Blok yet? Get it on the App Store.";
+    var nedir = document.getElementById("nedir");
+    nedir.textContent = "What is Forma Blok?";
+    nedir.href = "index.html#english";
+  }
 
   if (!veri) {
-    durum.innerHTML = "<strong>Bağlantı eksik görünüyor.</strong><br>" +
-      "<span class='kucuk'>Linki gönderen kişiden tekrar istemen gerekebilir.</span>";
+    durum.innerHTML = m("<strong>Bağlantı eksik görünüyor.</strong><br>" +
+      "<span class='kucuk'>Linki gönderen kişiden tekrar istemen gerekebilir.</span>",
+      "<strong>This link looks incomplete.</strong><br>" +
+      "<span class='kucuk'>Ask your friend to send it again.</span>");
     return;
   }
 
@@ -60,9 +77,11 @@
   setTimeout(function () { location.href = hedef; }, 100);
   setTimeout(function () {
     if (ayrildi) return;
-    durum.innerHTML = "<strong>Forma Blok kurulu değil gibi görünüyor.</strong><br>" +
+    durum.innerHTML = m("<strong>Forma Blok kurulu değil gibi görünüyor.</strong><br>" +
       "<span class='kucuk'>Uygulamayı indirdikten sonra bu linke tekrar dokun; " +
-      "düello seni bekliyor olacak.</span>";
+      "düello seni bekliyor olacak.</span>",
+      "<strong>Forma Blok does not seem to be installed.</strong><br>" +
+      "<span class='kucuk'>Get the app, then tap this link again. Your duel will be waiting.</span>");
   }, 1600);
 })();
 </script>
