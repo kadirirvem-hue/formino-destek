@@ -3,15 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Kilim — Düello</title>
+<title>Forma Blok — Düello</title>
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="Kilim">
-<meta property="og:title" content="Kilim · Düello">
+<meta property="og:site_name" content="Forma Blok">
+<meta property="og:title" content="Forma Blok · Düello">
 <meta property="og:description" content="Sana birebir aynı tahta gönderildi. Geçebilir misin?">
-<meta property="og:image" content="https://kadirirvem-hue.github.io/kilim-destek/onizleme.png">
+<meta property="og:image" content="https://kadirirvem-hue.github.io/forma-blok-destek/onizleme.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:url" content="https://kadirirvem-hue.github.io/kilim-destek/d.html">
+<meta property="og:url" content="https://kadirirvem-hue.github.io/forma-blok-destek/d.html">
 <meta property="og:locale" content="tr_TR">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="description" content="Sana birebir aynı tahta gönderildi. Geçebilir misin?">
@@ -22,24 +22,24 @@
 <p class="slogan">Sana birebir aynı tahta gönderildi.</p>
 
 <div class="kart" id="durum">
-  <strong>Kilim açılıyor…</strong><br>
+  <strong>Forma Blok açılıyor…</strong><br>
   <span class="kucuk">Uygulama açılmazsa aşağıdaki düğmeyi kullan.</span>
 </div>
 
 <div class="kart">
-  <a id="ac" href="#">Kilim'de aç</a><br>
-  <span class="kucuk">Kilim kurulu değilse App Store'dan indirebilirsin.</span>
+  <a id="ac" href="#">Forma Blok'ta aç</a><br>
+  <span class="kucuk">Forma Blok kurulu değilse App Store'dan indirebilirsin.</span>
 </div>
 
-<p class="kucuk"><a href="index.html">Kilim nedir?</a></p>
+<p class="kucuk"><a href="index.html">Forma Blok nedir?</a></p>
 
 <script>
-// Köprü sayfası: ham "kilim://" linki mesajlaşma uygulamalarında tıklanabilir görünmüyor
+// Köprü sayfası: ham "formablok://" linki mesajlaşma uygulamalarında tıklanabilir görünmüyor
 // ve uygulama kurulu değilse hiçbir şey yapmıyor. Bu sayfa önce uygulamayı açmayı deniyor,
 // açılmazsa kullanıcıyı boşlukta bırakmadan mağazaya yönlendiriyor.
 (function () {
   var veri = (location.hash || location.search || "").replace(/^[#?]/, "");
-  var hedef = "kilim://duello?" + veri;
+  var hedef = "formablok://duello?" + veri;
   var ac = document.getElementById("ac");
   var durum = document.getElementById("durum");
 
@@ -60,7 +60,7 @@
   setTimeout(function () { location.href = hedef; }, 100);
   setTimeout(function () {
     if (ayrildi) return;
-    durum.innerHTML = "<strong>Kilim kurulu değil gibi görünüyor.</strong><br>" +
+    durum.innerHTML = "<strong>Forma Blok kurulu değil gibi görünüyor.</strong><br>" +
       "<span class='kucuk'>Uygulamayı indirdikten sonra bu linke tekrar dokun; " +
       "düello seni bekliyor olacak.</span>";
   }, 1600);
